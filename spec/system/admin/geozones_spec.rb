@@ -151,7 +151,7 @@ describe "Admin geozones", :admin do
     end
   end
 
-  scenario "Show polygons on geozone admin view", :consul do
+  scenario "Show polygons on geozone admin view" do
     Setting["feature.map"] = true
     geojson = <<~JSON
       {

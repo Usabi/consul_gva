@@ -557,7 +557,7 @@ describe "Proposals" do
       expect(page).not_to have_link "All city"
     end
 
-    scenario "Default whole city", :consul do
+    scenario "Default whole city" do
       create(:geozone)
       author = create(:user, :level_two)
       login_as(author)

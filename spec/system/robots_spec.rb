@@ -1,6 +1,6 @@
 require "rails_helper"
 
-describe "robots.txt", :consul do
+describe "robots.txt" do
   scenario "uses the default sitemap for the default tenant" do
     visit "/robots.txt"
 

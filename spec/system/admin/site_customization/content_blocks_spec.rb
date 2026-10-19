@@ -18,7 +18,7 @@ describe "Admin custom content blocks", :admin do
     expect(page).to have_content(heading_block.body)
   end
 
-  context "Create", :consul do
+  context "Create" do
     scenario "Valid custom block" do
       visit admin_root_path
       within("#side_menu") do
@@ -67,7 +67,7 @@ describe "Admin custom content blocks", :admin do
     end
   end
 
-  context "Update", :consul do
+  context "Update" do
     scenario "Valid custom block" do
       create(:site_customization_content_block)
 
