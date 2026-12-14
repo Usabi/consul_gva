@@ -1,6 +1,6 @@
 require "rails_helper"
 
-describe SignatureSheet, :consul do
+describe SignatureSheet do
   let(:signature_sheet) { build(:signature_sheet) }
 
   describe "validations" do

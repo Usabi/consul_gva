@@ -2,7 +2,7 @@ require "rails_helper"
 
 describe "Home" do
   context "For not logged users" do
-    scenario "Welcome message", :consul do
+    scenario "Welcome message" do
       visit root_path
 
       expect(page).to have_content "CONSUL"
@@ -33,7 +33,7 @@ describe "Home" do
         expect(page).to have_content "Recommendations that may interest you"
       end
 
-      scenario "Not display recommended section when feature flag recommended is not active", :consul do
+      scenario "Not display recommended section when feature flag recommended is not active" do
         create(:debate, tag_list: "Sport")
         Setting["feature.user.recommendations"] = false
 
@@ -98,7 +98,7 @@ describe "Home" do
         expect(page).to have_current_path(debate_path(debate))
       end
 
-      scenario "Do not display recommended section when there are not debates and proposals", :consul do
+      scenario "Do not display recommended section when there are not debates and proposals" do
         visit root_path
         expect(page).not_to have_content "Recommendations that may interest you"
       end

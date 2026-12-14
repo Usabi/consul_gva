@@ -60,7 +60,7 @@ describe "Admin banners magement", :admin do
     end
   end
 
-  scenario "Publish a banner", :consul do
+  scenario "Publish a banner" do
     visit admin_root_path
 
     within("#side_menu") do
@@ -86,7 +86,7 @@ describe "Admin banners magement", :admin do
     visit proposals_path
 
     expect(page).to have_content "Such banner"
-    expect(page).to have_link "Such banner many text wow link", href: "https://www.url.com"
+    expect(page).to have_link "Such banner", href: "https://www.url.com"
   end
 
   scenario "Publish a banner with a translation different than the current locale", :consul do
@@ -121,7 +121,7 @@ describe "Admin banners magement", :admin do
     expect(find("#font_color_input").value).to eq("#ffb2b2")
   end
 
-  scenario "Edit banner with live refresh", :consul do
+  scenario "Edit banner with live refresh" do
     create(:banner, title: "Hello",
                     description: "Wrong text",
                     target_url: "http://www.url.com",

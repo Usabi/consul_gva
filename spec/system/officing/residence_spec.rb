@@ -52,7 +52,7 @@ describe "Residence", :with_frozen_time do
       expect(page).to have_content(/\d errors? prevented the verification of this document/)
     end
 
-    scenario "Error on Census (document number)", :consul do
+    scenario "Error on Census (document number)" do
       within("#side_menu") do
         click_link "Validate document"
       end
@@ -66,7 +66,7 @@ describe "Residence", :with_frozen_time do
       expect(page).to have_content "The Census was unable to verify this document"
     end
 
-    scenario "Error on Census (year of birth)", :consul do
+    scenario "Error on Census (year of birth)" do
       within("#side_menu") do
         click_link "Validate document"
       end
@@ -142,7 +142,7 @@ describe "Residence", :with_frozen_time do
       end
     end
 
-    scenario "can verify voter with date_of_birth and postal_code fields", :consul do
+    scenario "can verify voter with date_of_birth and postal_code fields" do
       mock_valid_remote_census_response
 
       login_through_form_as_officer(officer)

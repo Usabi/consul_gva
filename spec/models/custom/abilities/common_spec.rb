@@ -49,4 +49,12 @@ describe Abilities::Common do
       end
     end
   end
+
+  describe "Poll" do
+    let(:poll) { create(:poll) }
+    let(:question) { create(:poll_question, poll: poll) }
+
+    it { should be_able_to(:answer, poll) }
+    it { should_not be_able_to(:answer, question) }
+  end
 end

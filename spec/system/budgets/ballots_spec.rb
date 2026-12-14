@@ -46,7 +46,7 @@ describe "Ballots" do
     let!(:city) { create(:budget_group, budget: budget, name: "City") }
     let!(:districts) { create(:budget_group, budget: budget, name: "Districts") }
 
-    context "Group and Heading Navigation", :consul do
+    context "Group and Heading Navigation" do
       scenario "Headings" do
         create(:budget_heading, group: city,      name: "Investments Type1")
         create(:budget_heading, group: city,      name: "Investments Type2")
@@ -168,7 +168,7 @@ describe "Ballots" do
         end
       end
 
-      scenario "map and content block shoud be visible before and after", :consul do
+      scenario "map and content block shoud be visible before and after" do
         stub_const("#{Budgets::InvestmentsController}::PER_PAGE", 1)
 
         create(
@@ -193,6 +193,8 @@ describe "Ballots" do
           expect(page).to have_content "OpenStreetMap"
           expect(page).to have_content "New Block"
           expect(page).to have_css ".map-icon", visible: :all, count: 2
+          expect(page).to have_css ".map-icon[aria-label='More bridges']", visible: :all
+          expect(page).to have_css ".map-icon[aria-label='Less bridges']", visible: :all
         end
 
         add_to_ballot("More bridges")

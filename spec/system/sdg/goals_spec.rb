@@ -25,7 +25,7 @@ describe "SDG Goals" do
   end
 
   describe "Index" do
-    scenario "has links to SDGs", :consul do
+    scenario "has links to SDGs" do
       visit sdg_goals_path
 
       click_link "7. Affordable and Clean Energy"
@@ -106,7 +106,7 @@ describe "SDG Goals" do
       end
     end
 
-    scenario "has buttons to read more and read less for long description", :consul do
+    scenario "has buttons to read more and read less for long description" do
       visit sdg_goal_path(15)
 
       expect(page).to have_button "Read more about Life on Land"
@@ -118,7 +118,7 @@ describe "SDG Goals" do
       expect(page).to have_button "Read less about Life on Land"
     end
 
-    scenario "has tab target section", :consul do
+    scenario "has tab target section" do
       create(:sdg_local_target, code: "15.1.1", title: "SDG local target sample text")
       visit sdg_goal_path(15)
 
