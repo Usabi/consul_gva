@@ -19,7 +19,7 @@ module Filterable
     def allowed_filter?(filter, value)
       return if value.blank?
       
-      ["official_level", "date_range", "tag", "geozone", "id", "goal", "target", "council"].include?(filter)
+      ["date_range", "tag", "geozone", "id", "goal", "target", "council"].include?(filter)
     end
   end
 end

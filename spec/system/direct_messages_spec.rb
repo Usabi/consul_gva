@@ -46,7 +46,7 @@ describe "Direct messages" do
       expect(page).not_to have_link "Send private message"
     end
 
-    scenario "Unverified user", :consul do
+    scenario "Unverified user" do
       sender = create(:user)
       receiver = create(:user)
 

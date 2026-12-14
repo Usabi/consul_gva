@@ -157,9 +157,9 @@ describe "Debates" do
     3.times  { create(:vote, votable: debate_positive, vote_flag: false) }
 
     5.times { create(:vote, votable: debate_zero, vote_flag: true) }
-    5.times  { create(:vote, votable: debate_zero, vote_flag: false) }
+    5.times { create(:vote, votable: debate_zero, vote_flag: false) }
 
-    6.times  { create(:vote, votable: debate_negative, vote_flag: false) }
+    6.times { create(:vote, votable: debate_negative, vote_flag: false) }
 
     visit debates_path
 
@@ -296,7 +296,7 @@ describe "Debates" do
   scenario "JS injection is prevented but autolinking is respected", :no_js do
     author = create(:user)
     js_injection_string = "<script>alert('hey')</script> " \
-                          "<a href=\"javascript:alert('surprise!')\">click me<a/> " \
+                          "<a href=\"javascript:alert('surprise!')\">click me</a> " \
                           "http://example.org"
     login_as(author)
 

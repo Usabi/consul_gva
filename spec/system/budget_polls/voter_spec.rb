@@ -98,7 +98,7 @@ describe "BudgetPolls", :with_frozen_time do
       end
     end
     # TODO: revisar custom
-    scenario "A citizen cannot vote online again", :consul do
+    scenario "A citizen cannot vote online again" do
       login_as(user)
       visit budget_investment_path(budget, investment)
 

@@ -42,7 +42,7 @@ describe "Multitenancy", :seed_tenants do
     end
   end
 
-  scenario "PostgreSQL extensions work for tenants", :consul do
+  scenario "PostgreSQL extensions work for tenants" do
     Tenant.switch("mars") { login_as(create(:user)) }
 
     with_subdomain("mars") do
@@ -55,7 +55,7 @@ describe "Multitenancy", :seed_tenants do
 
       expect(page).to have_content "Proposal created successfully."
 
-      click_link "No, I want to publish the proposal"
+      click_button "No, I want to publish the proposal"
 
       expect(page).to have_content "You've created a proposal!"
 

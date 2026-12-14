@@ -259,7 +259,7 @@ describe "Budgets" do
       Setting["feature.map"] = true
     end
 
-    scenario "Display investment's map location markers", :consul do
+    scenario "Display investment's map location markers" do
       create_list(:budget_investment, 3, :with_map_location, heading: heading)
 
       visit budgets_path
@@ -269,7 +269,7 @@ describe "Budgets" do
       end
     end
 
-    scenario "Display all investment's map location if there are no selected", :consul do
+    scenario "Display all investment's map location if there are no selected" do
       budget.update!(phase: :publishing_prices)
       create_list(:budget_investment, 4, :with_map_location, heading: heading)
 
@@ -280,7 +280,7 @@ describe "Budgets" do
       end
     end
 
-    scenario "Display only selected investment's map location from publishing prices phase", :consul do
+    scenario "Display only selected investment's map location from publishing prices phase" do
       budget.update!(phase: :publishing_prices)
       create_list(:budget_investment, 2, :selected, :with_map_location, heading: heading)
       create_list(:budget_investment, 2, :with_map_location, heading: heading)
@@ -292,7 +292,7 @@ describe "Budgets" do
       end
     end
 
-    scenario "Skip invalid map markers", :consul do
+    scenario "Skip invalid map markers" do
       map_locations = []
 
       investment = create(:budget_investment, heading: heading)
@@ -305,9 +305,8 @@ describe "Budgets" do
         {
           lat: map_location[:latitude],
           long: map_location[:longitude],
-          investment_title: investment.title,
-          investment_id: investment.id,
-          budget_id: budget.id
+          title: investment.title,
+          link: "/budgets/#{budget.id}/investments/#{investment.id}"
         }
       end
 
@@ -316,11 +315,12 @@ describe "Budgets" do
       visit budgets_path
 
       within ".map-location" do
-        expect(page).to have_css(".map-icon", count: 1, visible: :all)
+        expect(page).to have_css ".map-icon", count: 1, visible: :all
+        expect(page).to have_css ".map-icon[aria-label='#{investment.title}']", visible: :all
       end
     end
 
-    scenario "when the marker clustering feature is enabled the map shows clusters instead of markers", :consul do
+    scenario "when the marker clustering feature is enabled the map shows clusters instead of markers" do
       Setting["map.feature.marker_clustering"] = true
       create_list(:budget_investment, 3, :selected, :with_map_location, heading: heading)
 
