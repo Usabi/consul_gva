@@ -45,9 +45,6 @@ rsync -a \
   --exclude='lib/tasks/custom/docker_build.rake' \
   /source/ /app/
 
-echo ">> Eliminando .ruby-version residual (no gestionamos versión Ruby por archivo)..."
-rm -f /app/.ruby-version
-
 echo ">> Compilando gemas nativas (vendor/bundle)..."
 rm -f .bundle/config
 rm -rf vendor/bundle
