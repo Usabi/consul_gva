@@ -15,7 +15,7 @@ describe Layout::RemoteTranslationsButtonComponent do
       Globalize.set_fallbacks_to_all_available_locales
     end
 
-    it "displays the text in English" do
+    it "displays the text in English", :consul do
       I18n.with_locale(:de) { render_inline component }
 
       expect(page).to have_css ".remote-translations-button"
@@ -23,7 +23,7 @@ describe Layout::RemoteTranslationsButtonComponent do
                                    "Would you like to translate it?"
     end
 
-    it "displays the text in English with a locale needing parsing" do
+    it "displays the text in English with a locale needing parsing", :consul do
       I18n.with_locale(:"zh-CN") { render_inline component }
 
       expect(page).to have_css ".remote-translations-button"
@@ -38,7 +38,7 @@ describe Layout::RemoteTranslationsButtonComponent do
       Globalize.set_fallbacks_to_all_available_locales
     end
 
-    it "displays the text in Spanish" do
+    it "displays the text in Spanish", :consul do
       I18n.with_locale(:fr) { render_inline component }
 
       expect(page).to have_css ".remote-translations-button"
@@ -46,7 +46,7 @@ describe Layout::RemoteTranslationsButtonComponent do
                                    "¿Te gustaría traducirlo?"
     end
 
-    it "displays the text in Spanish with a locale needing parsing" do
+    it "displays the text in Spanish with a locale needing parsing", :consul do
       I18n.with_locale(:"pt-BR") { render_inline component }
 
       expect(page).to have_css ".remote-translations-button"
