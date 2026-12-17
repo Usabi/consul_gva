@@ -1,6 +1,5 @@
 class Users::BudgetInvestmentTableActionsComponent < ApplicationComponent
   attr_reader :investment
-  delegate :can?, to: :helpers
 
   def initialize(investment)
     @investment = investment

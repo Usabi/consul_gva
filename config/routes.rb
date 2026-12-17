@@ -43,6 +43,11 @@ Rails.application.routes.draw do
     get "/test_censo", to: "php_test#censo"
 
     resources :images, only: [:destroy]
+    resources :image_suggestions, only: [:create] do
+      member do
+        post :attach
+      end
+    end
     resources :documents, only: [:destroy]
     resources :follows, only: [:create, :destroy]
     resources :remote_translations, only: [:create]

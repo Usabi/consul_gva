@@ -1,4 +1,4 @@
-# config valid only for current version of Capistrano
+# Avoid using a different version when running `cap` without `bundle exec`
 lock "~> 3.20.1"
 
 def deploysecret(key, default: "")

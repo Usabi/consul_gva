@@ -16,7 +16,7 @@ linters:
       - app/components/budgets/investments/content_blocks_component.html.erb
       - app/components/custom/account/verify_account_component.html.erb
       - app/components/layout/cookies_consent/vendors/scripts_component.html.erb
-      - app/components/layout/footer_component.html.erb
+      - app/components/layout/legal_links_component.html.erb
       - app/components/layout/social_component.html.erb
       - app/components/layout/subnavigation_component.html.erb
       - app/components/layout/top_links_component.html.erb
@@ -38,6 +38,11 @@ linters:
     enabled: true
   FinalNewline:
     enabled: true
+  HardCodedString:
+    enabled: true
+    exclude:
+      - app/views/mailer/proposal_notification_digest.html.erb
+      - app/views/**/*.js.erb
   NoJavascriptTagHelper:
     enabled: true
   ParserErrors:

@@ -1,6 +1,6 @@
 class Polls::CalloutComponent < ApplicationComponent
   attr_reader :poll
-  delegate :can?, :current_user, :link_to_signin, :link_to_signup, to: :helpers
+  delegate :link_to_signin, :link_to_signup, to: :helpers
 
   def initialize(poll)
     @poll = poll

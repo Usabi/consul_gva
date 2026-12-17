@@ -1,6 +1,5 @@
 class Admin::MenuComponent < ApplicationComponent
-  include LinkListHelper
-  delegate :can?, to: :helpers
+  delegate :link_list, to: :helpers
 
   def links
     if Rails.application.multitenancy_management_mode?

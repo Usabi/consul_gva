@@ -1,6 +1,6 @@
 class Legislation::Proposals::VotesComponent < ApplicationComponent
   attr_reader :proposal
-  delegate :current_user, :link_to_verify_account, :can?, to: :helpers
+  delegate :link_to_verify_account, to: :helpers
 
   def initialize(proposal)
     @proposal = proposal

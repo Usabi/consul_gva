@@ -1,6 +1,5 @@
 class Dashboard::DefaultResourceComponent < ApplicationComponent
   attr_reader :resource, :proposal
-  delegate :can?, to: :helpers
 
   def initialize(resource, proposal)
     @resource = resource

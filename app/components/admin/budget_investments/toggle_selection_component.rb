@@ -1,6 +1,5 @@
 class Admin::BudgetInvestments::ToggleSelectionComponent < ApplicationComponent
   attr_reader :investment
-  delegate :can?, to: :helpers
   delegate :selected?, to: :investment
 
   def initialize(investment)

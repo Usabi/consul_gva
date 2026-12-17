@@ -1,6 +1,6 @@
 class Debates::VotesComponent < ApplicationComponent
   attr_reader :debate
-  delegate :current_user, :link_to_verify_account, to: :helpers
+  delegate :link_to_verify_account, to: :helpers
 
   def initialize(debate)
     @debate = debate
