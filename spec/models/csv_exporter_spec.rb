@@ -1,6 +1,6 @@
 require "rails_helper"
 
-describe CsvExporter do
+describe CsvExporter, :consul do
   describe "comment reading order" do
     factories = [
       :budget_investment,
