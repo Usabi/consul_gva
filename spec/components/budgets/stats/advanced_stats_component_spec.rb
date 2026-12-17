@@ -22,7 +22,7 @@ describe Budgets::Stats::AdvancedStatsComponent do
     let(:heading) { create(:budget_heading, budget: budget, name: "Software development") }
     before { create(:budget_investment, heading: heading) }
 
-    it "renders a table with headings" do
+    it "renders a table with headings", :consul do
       stats = Budget::Stats.new(budget)
 
       render_inline Budgets::Stats::AdvancedStatsComponent.new(stats)
