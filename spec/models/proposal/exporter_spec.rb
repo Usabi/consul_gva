@@ -21,7 +21,7 @@ describe Proposal::Exporter do
                          created_at: Time.zone.local(2026, 6, 1, 14, 59, 10))
       end
 
-      it "generates one row per comment" do
+      it "generates one row per comment", :consul do
         csv_contents = <<~CSV
           ID,Proposal,Author,Summary,Created at,Comment ID,\
           Comment Author,Comment Content,Comment Parent,Comment Created at
