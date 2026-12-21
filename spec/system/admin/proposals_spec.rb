@@ -107,7 +107,7 @@ describe "Admin proposals", :admin do
     end
   end
 
-  context "Selecting csv", :no_js do
+  context "Selecting csv", :no_js, :consul do
     scenario "Downloading CSV file" do
       first_proposal = create(:proposal, title: "Make Pluto a planet again",
                                          summary: "summary 1",

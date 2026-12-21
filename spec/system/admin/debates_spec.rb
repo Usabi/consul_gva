@@ -30,7 +30,7 @@ describe "Admin debates", :admin do
     expect(page).to have_content(comment.body)
   end
 
-  context "Selecting csv", :no_js do
+  context "Selecting csv", :no_js, :consul do
     scenario "Downloading CSV file" do
       first_debate = create(:debate, title: "Should Pluto be a planet?",
                                      created_at: Time.zone.local(2026, 6, 1, 14, 56, 10))
