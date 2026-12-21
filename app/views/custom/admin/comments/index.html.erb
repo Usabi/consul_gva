@@ -1,0 +1,84 @@
+<% provide(:title) do %>
+  <%= t("admin.header.title") %> - <%= t("admin.comments.index.title") %>
+<% end %>
+
+<h2><%= t("admin.comments.index.title") %></h2>
+
+<%= form_tag admin_comments_path, method: :get, class: "comments-filter" do %>
+  <fieldset>
+    <legend><%= t("admin.comments.filter.title") %></legend>
+    <div class="row">
+      <div class="small-12 medium-3 column">
+        <%= label_tag :type, t("admin.comments.filter.type") %>
+        <%= select_tag :type,
+                       options_for_select(CommentsFilter.type_options, @filter.type),
+                       include_blank: t("admin.comments.filter.all_types") %>
+      </div>
+      <div class="small-12 medium-3 column">
+        <%= label_tag :process, t("admin.comments.filter.process") %>
+        <%= select_tag :process,
+                       grouped_options_for_select(CommentsFilter.process_options, @filter.process),
+                       include_blank: t("admin.comments.filter.all_processes") %>
+      </div>
+      <div class="small-12 medium-3 column">
+        <%= label_tag :from, t("admin.comments.filter.from") %>
+        <%= date_field_tag :from, @filter.from&.to_date %>
+      </div>
+      <div class="small-12 medium-3 column">
+        <%= label_tag :to, t("admin.comments.filter.to") %>
+        <%= date_field_tag :to, @filter.to&.to_date %>
+      </div>
+    </div>
+    <div class="button-group">
+      <%= submit_tag t("admin.comments.filter.submit"), name: nil, class: "button" %>
+      <%= link_to t("admin.comments.filter.clear"), admin_comments_path, class: "button hollow" %>
+      <%= link_to t("admin.comments.index.download"),
+                  admin_comments_path(filter_params.merge(format: :xlsx)),
+                  class: "button hollow",
+                  title: t("admin.comments.index.download_description") %>
+    </div>
+  </fieldset>
+<% end %>
+
+<% if @comments.any? %>
+
+  <h3 class="inline-block" role="status"><%= page_entries_info @comments %></h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th class="text-center"><%= t("admin.comments.index.id") %></th>
+        <th><%= t("admin.comments.index.content") %></th>
+        <th><%= t("admin.comments.index.author") %></th>
+        <th><%= t("admin.comments.index.commentable_type") %></th>
+        <th><%= t("admin.comments.index.process") %></th>
+        <th><%= t("admin.comments.index.table_link") %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @summaries.each do |summary| %>
+        <% comment = summary.comment %>
+        <tr id="<%= dom_id(comment) %>" class="debates">
+          <td class="text-center"><%= comment.id %></td>
+          <td><%= comment.body %></td>
+          <td><%= summary.author %></td>
+          <td><%= summary.type %></td>
+          <td><%= summary.process_name %></td>
+          <td>
+            <% if summary.linkable? %>
+              <%= link_to summary.title, commentable_path(comment) %>
+            <% else %>
+              (<%= t("admin.comments.index.hidden_content") %>: <%= summary.title %>)
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <%= paginate @comments %>
+<% else %>
+  <div class="callout primary margin" role="status">
+    <%= t("admin.comments.index.no_comments") %>
+  </div>
+<% end %>

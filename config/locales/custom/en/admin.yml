@@ -321,6 +321,7 @@ en:
         process: "Participatory action"
         download: "Download Excel"
         download_description: "Download all comments matching the applied filters as an Excel file"
+        hidden_content: "Hidden content"
       filter:
         title: "Filter comments"
         type: "Comment type"

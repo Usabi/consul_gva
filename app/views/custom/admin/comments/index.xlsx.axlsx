@@ -1,0 +1,34 @@
+xlsx_package.workbook.add_worksheet(name: t("admin.comments.export.sheet_name")) do |sheet|
+  styles = xlsx_package.workbook.styles
+  header = styles.add_style(b: true, bg_color: "CCCCCC", alignment: { vertical: :center })
+  text = styles.add_style(alignment: { vertical: :top, wrap_text: true })
+  link = styles.add_style(fg_color: "0000FF", u: true, alignment: { vertical: :top })
+  number = styles.add_style(alignment: { vertical: :top, horizontal: :right })
+
+  columns = %i[id comment author date type process title link votes_up votes_down]
+
+  sheet.add_row columns.map { |column| t("admin.comments.export.#{column}") },
+                style: header, types: :string
+
+  @summaries.each do |summary|
+    url = summary.linkable? ? polymorphic_url(summary.commentable, anchor: dom_id(summary.comment)) : nil
+
+    # Los textos se fuerzan a string para que Excel nunca los interprete como fórmulas
+    sheet.add_row [summary.id, summary.body, summary.author, l(summary.created_at, format: "%Y-%m-%d %H:%M"),
+                   summary.type, summary.process_name, summary.title, url,
+                   summary.votes_up, summary.votes_down],
+                  types: [:integer, :string, :string, :string, :string, :string, :string, :string,
+                          :integer, :integer],
+                  style: [number, text, text, text, text, text, text, link, number, number]
+
+    sheet.add_hyperlink(location: url, ref: sheet.rows.last.cells[7]) if url
+  end
+
+  sheet.column_widths 8, 60, 20, 18, 30, 35, 45, 50, 12, 12
+  sheet.auto_filter = "A1:J1"
+  sheet.sheet_view.pane do |pane|
+    pane.top_left_cell = "A2"
+    pane.state = :frozen
+    pane.y_split = 1
+  end
+end

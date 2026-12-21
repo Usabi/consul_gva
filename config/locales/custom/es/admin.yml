@@ -506,6 +506,7 @@ es:
         process: "Acción participativa"
         download: "Descargar Excel"
         download_description: "Descargar en un fichero Excel todos los comentarios que cumplen los filtros aplicados"
+        hidden_content: "Contenido oculto"
       filter:
         title: "Filtrar comentarios"
         type: "Tipo de comentario"

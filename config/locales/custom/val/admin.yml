@@ -361,6 +361,7 @@ val:
         process: "Acció participativa"
         download: "Descarregar Excel"
         download_description: "Descarregar en un fitxer Excel tots els comentaris que compleixen els filtres aplicats"
+        hidden_content: "Contingut ocult"
       filter:
         title: "Filtrar comentaris"
         type: "Tipus de comentari"

@@ -3,6 +3,40 @@ class CommentSummary
 
   delegate :id, :created_at, to: :comment
 
+  PRELOADS = {
+    Legislation::Annotation => { draft_version: { process: :translations }},
+    Legislation::Question => { process: :translations },
+    Legislation::Proposal => { process: :translations },
+    Budget::Investment => { budget: :translations },
+    Topic => { community: { investment: { budget: :translations }}}
+  }.freeze
+  BATCH_SIZE = 1000
+
+  def self.for(comments)
+    comments = comments.to_a
+    preload(comments)
+    comments.map { |comment| new(comment) }
+  end
+
+  def self.each_in_batches(comments_scope, &block)
+    return enum_for(:each_in_batches, comments_scope) unless block
+
+    comments_scope.ids.each_slice(BATCH_SIZE) do |ids|
+      comments = Comment.where(id: ids).index_by(&:id).values_at(*ids)
+      self.for(comments).each(&block)
+    end
+  end
+
+  def self.preload(comments)
+    ActiveRecord::Associations::Preloader.new(records: comments,
+                                              associations: [:translations, :user, :commentable]).call
+
+    comments.map(&:commentable).compact.group_by(&:class).each do |klass, commentables|
+      associations = [(:translations if klass.reflect_on_association(:translations)), PRELOADS[klass]].compact
+      ActiveRecord::Associations::Preloader.new(records: commentables, associations: associations).call
+    end
+  end
+
   def initialize(comment)
     @comment = comment
   end
