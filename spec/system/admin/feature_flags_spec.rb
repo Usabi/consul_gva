@@ -63,7 +63,7 @@ describe "Admin feature flags", :admin do
     end
   end
 
-  scenario "Keeps collapsed menu sections after updating a feature" do
+  scenario "Keeps collapsed menu sections after updating a feature", :consul do
     visit admin_settings_path
     click_link "Features"
 
