@@ -51,13 +51,13 @@ describe Budgets::SupportsInfoComponent do
 
         create(:budget_investment, :selected, heading: heading, voters: [user])
 
-        render_inline component
+        render_inline Budgets::SupportsInfoComponent.new(budget)
 
         expect(page).to have_content "So far you've supported 1 project."
 
         create_list(:budget_investment, 3, :selected, heading: heading, voters: [user])
 
-        render_inline component
+        render_inline Budgets::SupportsInfoComponent.new(budget)
 
         expect(page).to have_content "So far you've supported 4 projects."
       end
