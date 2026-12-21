@@ -1,5 +1,4 @@
 require "rails_helper"
-require "sessions_helper"
 
 describe "Ballots" do
   let(:user)        { create(:user, :level_two) }
