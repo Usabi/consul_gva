@@ -24,6 +24,6 @@ class Admin::CommentsController
   private
 
     def filter_params
-      params.permit(:type, :process, :from, :to).to_h.symbolize_keys
+      params.permit(:type, :process, :from, :to, :commentable_type, :commentable_id).to_h.symbolize_keys
     end
 end

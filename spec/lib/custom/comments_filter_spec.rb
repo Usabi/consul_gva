@@ -66,6 +66,25 @@ describe CommentsFilter do
     end
   end
 
+  describe "commentable" do
+    it "filters by the commented content" do
+      expect(filter(commentable_type: "Legislation::Question", commentable_id: question.id.to_s))
+        .to eq [question_comment]
+      expect(filter(commentable_type: "Debate", commentable_id: debate_comment.commentable_id))
+        .to eq [debate_comment]
+    end
+
+    it "does not mix up different types with the same id" do
+      expect(filter(commentable_type: "Proposal", commentable_id: debate_comment.commentable_id)).to be_empty
+    end
+
+    it "ignores the content filter if the type or the id are missing or invalid" do
+      expect(filter(commentable_id: question.id).size).to eq 6
+      expect(filter(commentable_type: "User", commentable_id: 1).size).to eq 6
+      expect(filter(commentable_type: "Debate", commentable_id: "abc").size).to eq 6
+    end
+  end
+
   describe "dates" do
     it "filters from a date, inclusive" do
       expect(filter(from: "2026-02-10", type: "Proposal")).to eq [proposal_comment]

@@ -149,6 +149,18 @@ describe "Admin comments" do
       expect(xlsx_rows(response.body).size).to eq 31
     end
 
+    it "includes only the comments of one content when asked for it" do
+      debate = create(:debate)
+      comment = create(:comment, commentable: debate, body: "On this debate")
+      create(:comment, body: "On another debate")
+
+      get admin_comments_path(format: :xlsx, commentable_type: "Debate", commentable_id: debate.id)
+      rows = xlsx_rows(response.body)
+
+      expect(rows.size).to eq 2
+      expect(rows.second.first).to eq comment.id.to_s
+    end
+
     it "includes all the comments when no filter is applied" do
       create_list(:comment, 30)
 

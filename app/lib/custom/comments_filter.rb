@@ -2,13 +2,15 @@ class CommentsFilter
   PROCESS_PARAM_FORMAT = /\A(Legislation::Process|Budget):(\d+)\z/
   NO_PROCESS_TYPES = %w[Debate Proposal].freeze
 
-  attr_reader :type, :process, :from, :to
+  attr_reader :type, :process, :from, :to, :commentable_type, :commentable_id
 
   def initialize(params = {})
     params = (params || {}).to_h.with_indifferent_access
 
     @type = params[:type].presence_in(Comment::COMMENTABLE_TYPES)
     @process = params[:process].presence if valid_process?(params[:process])
+    @commentable_type = params[:commentable_type].presence_in(Comment::COMMENTABLE_TYPES)
+    @commentable_id = Integer(params[:commentable_id].to_s, exception: false)
     @from = parse_date(params[:from])
     @to = parse_date(params[:to])
   end
@@ -41,12 +43,17 @@ class CommentsFilter
     scope = Comment.sort_by_newest
     scope = scope.where(commentable_type: type) if type
     scope = scope.where(id: comments_of_process) if process
+    scope = scope.where(commentable_type: commentable_type, commentable_id: commentable_id) if commentable?
     scope = scope.where(created_at: from.beginning_of_day..) if from
     scope = scope.where(created_at: ..to.end_of_day) if to
     scope
   end
 
   private
+
+    def commentable?
+      commentable_type.present? && commentable_id.present?
+    end
 
     def valid_process?(value)
       value.to_s.match?(PROCESS_PARAM_FORMAT) || value.to_s.in?(NO_PROCESS_TYPES)
