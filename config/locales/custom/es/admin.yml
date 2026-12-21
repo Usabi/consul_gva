@@ -544,6 +544,7 @@ es:
         votes_up: "Apoyos positivos"
         votes_down: "Apoyos negativos"
         filename: "comentarios"
+        download_link: "Descargar comentarios en Excel"
     hidden_comments:
       index:
         filter: Filtro

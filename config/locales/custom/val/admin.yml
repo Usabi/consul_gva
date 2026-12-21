@@ -399,6 +399,7 @@ val:
         votes_up: "Suports positius"
         votes_down: "Suports negatius"
         filename: "comentaris"
+        download_link: "Descarregar comentaris en Excel"
     dashboard:
       index:
         back: Tornar a %{org}

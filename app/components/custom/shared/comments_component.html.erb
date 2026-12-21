@@ -1,0 +1,25 @@
+<div class="row comments">
+  <div id="comments" class="small-12 column">
+    <%= content %>
+
+    <% if export_comments? %>
+      <p class="comments-export">
+        <%= link_to t("admin.comments.export.download_link"), export_comments_path,
+                    class: "button hollow small",
+                    title: t("admin.comments.index.download_description") %>
+      </p>
+    <% end %>
+
+    <% cache cache_key do %>
+      <% if current_user %>
+        <%= render Comments::FormComponent.new(record, valuation: valuation) %>
+      <% else %>
+        <%= render "shared/login_to_comment" %>
+      <% end %>
+
+      <%= render Shared::OrderLinksComponent.new("comments", anchor: "comments") %>
+      <%= render "comments/comment_list", comments: comment_tree.root_comments, valuation: valuation %>
+      <%= paginate comment_tree.root_comments, params: { anchor: "comments" } %>
+    <% end %>
+  </div>
+</div>

@@ -359,3 +359,4 @@ en:
         votes_up: "Positive supports"
         votes_down: "Negative supports"
         filename: "comments"
+        download_link: "Download comments in Excel"
