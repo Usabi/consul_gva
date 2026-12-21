@@ -51,7 +51,7 @@ describe "Remotely translatable" do
       expect(page).to have_button "Traducir página"
     end
 
-    scenario "should not be present when new current locale translation exists" do
+    scenario "should not be present when new current locale translation exists", :consul do
       add_translations(resource, :es)
       visit path
 
@@ -68,7 +68,7 @@ describe "Remotely translatable" do
       let(:factory) { (factories - [:legislation_process]).sample }
 
       describe "should evaluate missing translations on resource comments" do
-        scenario "display when exists resource translations but the comment does not have a translation" do
+        scenario "display when exists resource translations but the comment does not have a translation", :consul do
           add_translations(resource, :es)
           create(:comment, commentable: resource)
           visit path
@@ -80,7 +80,7 @@ describe "Remotely translatable" do
           expect(page).to have_button "Traducir página"
         end
 
-        scenario "not display when exists resource translations but his comment has translations" do
+        scenario "not display when exists resource translations but his comment has translations", :consul do
           add_translations(resource, :es)
           create_comment_with_translations(resource, :es)
           visit path
@@ -107,7 +107,7 @@ describe "Remotely translatable" do
       end
 
       describe "should ignore missing translations on resource comments" do
-        scenario "is not present when a resource translation exists but its comment has not translations" do
+        scenario "is not present when a resource translation exists but its comment has not translations", :consul do
           add_translations(resource, :es)
           create(:comment, commentable: resource)
 
@@ -125,7 +125,7 @@ describe "Remotely translatable" do
       describe "should evaluate missing translations on featured resources" do
         let(:factory) { [:debate, :proposal].sample }
 
-        scenario "display when exists featured resources without translations" do
+        scenario "display when exists featured resources without translations", :consul do
           add_translations(resource, :es)
           send("create_featured_#{factory.to_s.pluralize}")
 
@@ -141,7 +141,7 @@ describe "Remotely translatable" do
     end
 
     context "with delayed job active", :delay_jobs do
-      scenario "should not be present when an equal RemoteTranslation is enqueued" do
+      scenario "should not be present when an equal RemoteTranslation is enqueued", :consul do
         create(:remote_translation, remote_translatable: resource, locale: :es)
         visit path_in_spanish
 
@@ -154,7 +154,7 @@ describe "Remotely translatable" do
 
   context "After click remote translations button" do
     context "with delayed jobs", :delay_jobs do
-      scenario "shows informative text when content is enqueued" do
+      scenario "shows informative text when content is enqueued", :consul do
         visit path_in_spanish
 
         click_button "Traducir página"
