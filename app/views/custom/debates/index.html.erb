@@ -47,7 +47,7 @@
       </div>
 
       <% if @debates.any? || current_user.blank? %>
-        <% if debates_default_view? %>
+        <% if default_view_mode? %>
           <%= render @debates %>
         <% else %>
           <% @debates.each do |debate| %>

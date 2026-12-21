@@ -74,7 +74,7 @@
 
       <div id="proposals-list">
         <% if @proposals.any? || current_user.blank? %>
-          <% if proposals_default_view? %>
+          <% if default_view_mode? %>
             <%= render partial: "proposals/proposal", collection: @proposals %>
           <% else %>
             <% @proposals.each do |proposal| %>
