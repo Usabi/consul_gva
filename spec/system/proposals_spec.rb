@@ -839,7 +839,7 @@ describe "Proposals" do
         expect(page).to have_link "See more recommendations"
       end
 
-      scenario "should display text when there are no results" do
+      scenario "should display text when there are no results", :consul do
         proposal = create(:proposal, tag_list: "Distinct_to_sport")
         user     = create(:user, followables: [proposal])
 
