@@ -58,4 +58,12 @@ describe "Admin bulletins" do
 
     expect(Newsletter.last.body.scan(label).size).to eq 1
   end
+
+  it "delivers from the configured sender address" do
+    Setting["mailer_from_address"] = "participacion@example.com"
+
+    post deliver_admin_bulletin_path(create(:bulletin))
+
+    expect(Newsletter.last.from).to eq "participacion@example.com"
+  end
 end

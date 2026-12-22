@@ -57,7 +57,7 @@ class Admin::BulletinsController < Admin::BaseController
       newsletter = Newsletter.create!(
         subject: @bulletin.title,
         segment_recipient: [segment],
-        from: "no-reply@consul.dev",
+        from: Setting["mailer_from_address"],
         body: rendered_body,
         sent_at: Time.current
       )
