@@ -25,4 +25,14 @@ describe "Consult documents limit in legislation processes", :admin do
     expect(page).to have_css add_link
     expect(page).not_to have_css notice
   end
+
+  scenario "Hides the add link when the limit is reached" do
+    create_consult_documents(max - 1)
+
+    visit edit_admin_legislation_process_path(process)
+    find(add_link).click
+
+    expect(page).to have_css "#nested-documents-consult-document .document-fields", count: max
+    expect(page).not_to have_css add_link
+  end
 end

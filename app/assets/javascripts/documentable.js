@@ -26,7 +26,7 @@
       $("#nested-documents-consult-document").on("cocoon:after-insert", function(e, nested_document) {
         var input;
         input = $(nested_document).find("[type=file]");
-        input.lockUploadConsulDocument = $(nested_document).closest("#nested-documents-consult-document").find(".document:visible").length >= $("#nested-documents-consult-document").data("max-documents-allowed");
+        input.lockUploadConsulDocument = $(nested_document).closest("#nested-documents-consult-document").find(".document-fields:visible").length >= $("#nested-documents-consult-document").data("max-documents-allowed");
         App.Documentable.initializeDirectUploadInput(input);
         if (input.lockUploadConsulDocument) {
           App.Documentable.lockUploadsConsulDocument();
