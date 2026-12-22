@@ -1,4 +1,4 @@
-<div data-alert class="callout alert">
+<div data-alert class="callout alert" id="<%= html_id %>">
   <% if @comment.errors[:body].any? || @comment.errors.empty? %>
     <%= t("errors.messages.blank").capitalize %>
   <% end %>
