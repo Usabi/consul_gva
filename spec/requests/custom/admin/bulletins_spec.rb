@@ -37,4 +37,17 @@ describe "Admin bulletins" do
       expect(Newsletter.last.body).to include(title)
     end
   end
+
+  it "links to absolute URLs in the delivered body" do
+    create(:geozone)
+
+    %w[debate proposal legislation_process_past].each do |template|
+      post deliver_admin_bulletin_path(create(:bulletin, template: template))
+
+      links = Nokogiri::HTML(Newsletter.last.body).css("a").map { |link| link["href"] }
+
+      expect(links).not_to be_empty
+      expect(links).to all start_with("http://")
+    end
+  end
 end
