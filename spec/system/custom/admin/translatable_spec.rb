@@ -386,7 +386,7 @@ describe "Admin edit translatable records", :admin do
 
       click_button "Update milestone"
 
-      expect(page).to have_content "Is mandatory to provide one translation at least"
+      expect(page).to have_content "It's mandatory to provide at least one translation"
     end
 
     scenario "Is successful when there isn't a mandatory translatable field" do
@@ -523,11 +523,11 @@ describe "Admin edit translatable records", :admin do
     scenario "Show selected locale form" do
       visit path
 
-      expect(page).to have_field "contents_content_#{content.key}values_value_en", with: "Value in English"
+      expect(page).to have_field "contents_content_#{content.key}_values_value_en", with: "Value in English"
 
       select "Cast",  from: "Current language"
 
-      expect(page).to have_field "contents_content_#{content.key}values_value_es", with: "Value en español"
+      expect(page).to have_field "contents_content_#{content.key}_values_value_es", with: "Value en español"
     end
   end
 end

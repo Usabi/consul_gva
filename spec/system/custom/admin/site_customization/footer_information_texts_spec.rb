@@ -14,7 +14,7 @@ describe "Admin footer information texts", :admin do
   scenario "Edited footer text is shown in the public footer" do
     visit admin_site_customization_information_texts_path(tab: "footer")
 
-    fill_in "contents_content_layouts.footer.privacyvalues_value_en", with: "Custom privacy"
+    fill_in "contents_content_layouts.footer.privacy_values_value_en", with: "Custom privacy"
     click_button "Save"
 
     visit root_path
