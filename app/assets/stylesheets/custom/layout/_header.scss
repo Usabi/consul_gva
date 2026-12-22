@@ -60,12 +60,6 @@
     }
   }
 
-  .has-submenu {
-    &.is-active a {
-      color: $black-gva;
-    }
-  }
-
   .menu {
     .is-submenu-item {
       a {
@@ -122,13 +116,23 @@
   }
 }
 
-.dropdown.menu > li {
-  &.is-active > a {
-    color: $black-gva;
+.account-menu.menu .admin-login-items summary {
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
   }
 
-  &.is-dropdown-submenu-parent > a::after {
-    border-color: $black-gva transparent transparent;
+  &::after {
+    @include css-triangle(0.375em, $black-gva, down);
+    display: inline-block;
+    margin-#{$global-left}: 0.5em;
+    vertical-align: middle;
+  }
+
+  &:hover {
+    font-weight: bold;
+    text-decoration: none;
   }
 }
 
