@@ -8,8 +8,7 @@
   <% end %>
 
   <div id="nested-documents<%= @consult_document ? "-consult-document" : "" %>" data-max-documents-allowed="<%= max_documents_allowed %>" class="sortable">
-    <% documents = f.object.documents.where(consult_document: @consult_document).order(:position) %>
-    <%= f.fields_for :documents, documents do |documents_builder| %>
+    <%= f.fields_for :documents, listed_documents do |documents_builder| %>
       <%= render Documents::FieldsComponent.new(documents_builder, @consult_document) %>
     <% end %>
   </div>
