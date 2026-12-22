@@ -12,6 +12,10 @@
       @include icon(chart-bar, solid);
     }
 
+    &.documents-link {
+      @include icon(file, regular);
+    }
+
     &.changelog-link {
       @include icon(calendar-check, solid);
     }
