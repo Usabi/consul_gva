@@ -284,8 +284,15 @@
     ul {
       float: unset;
 
-      li a {
+      li a,
+      li button {
         text-align: right;
+        width: 100%;
+      }
+
+      li button {
+        padding: $menu-items-padding;
+        padding-#{$global-left}: 0;
       }
     }
   }
