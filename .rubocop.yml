@@ -35,17 +35,17 @@ Capybara/AmbiguousClick:
 Capybara/RSpec/CurrentPathExpectation:
   Enabled: true
 
+Capybara/RSpec/HaveSelector:
+  Enabled: true
+
 Capybara/RSpec/NegationMatcher:
   Enabled: true
   EnforcedStyle: not_to
 
-Capybara/RSpec/HaveSelector:
+Capybara/RSpec/VisibilityMatcher:
   Enabled: true
 
 Capybara/SpecificActions:
-  Enabled: true
-
-Capybara/RSpec/VisibilityMatcher:
   Enabled: true
 
 FactoryBot/AssociationStyle:
@@ -169,8 +169,6 @@ Layout/LineLength:
   AllowQualifiedName: false
   Exclude:
     - "Gemfile"
-    - "config/environments/production.rb"
-    - "config/environments/staging.rb"
     - "config/initializers/devise.rb"
     - "db/migrate/*create_delayed_jobs.rb"
     - "db/migrate/*create_active_storage_variant_records.active_storage.rb"
@@ -193,6 +191,8 @@ Layout/MultilineMethodCallBraceLayout:
 
 Layout/MultilineMethodCallIndentation:
   Enabled: true
+  Exclude:
+    - "config/environments/production.rb"
 
 Layout/MultilineOperationIndentation:
   Enabled: true
@@ -292,6 +292,9 @@ Lint/ConstantDefinitionInBlock:
   Enabled: true
 
 Lint/ConstantReassignment:
+  Enabled: true
+
+Lint/CircularArgumentReference:
   Enabled: true
 
 Lint/DeprecatedClassMethods:
@@ -422,7 +425,6 @@ Rails/DynamicFindBy:
     - find_by_domain
     - find_by_slug_or_id
     - find_by_slug_or_id!
-    - find_by_manager_login
 
 Rails/EnumHash:
   Enabled: true
@@ -643,6 +645,9 @@ RSpec/LetBeforeExamples:
 RSpec/LetSetup:
   Enabled: true
 
+RSpec/MatchWithSimpleRegex:
+  Enabled: true
+
 RSpec/MetadataStyle:
   Enabled: true
 
@@ -659,6 +664,9 @@ RSpec/OverwritingSetup:
   Enabled: true
 
 RSpec/ReceiveMessages:
+  Enabled: true
+
+RSpec/RepeatedDescription:
   Enabled: true
 
 RSpec/RepeatedExample:

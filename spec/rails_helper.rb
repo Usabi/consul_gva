@@ -19,7 +19,12 @@ require "custom_spec_helper"
 require "capybara/rails"
 require "capybara/rspec"
 require "selenium/webdriver"
+require "billy/capybara/rspec"
 require "view_component/test_helpers"
+
+Billy.configure do |config|
+  config.non_whitelisted_requests_disabled = true
+end
 
 module ViewComponent
   module TestHelpers
@@ -36,6 +41,9 @@ end
 RSpec.configure do |config|
   config.include ViewComponent::TestHelpers, type: :component
 end
+
+# TODO: remove when upgrading to Rails 8.1
+Object.send(:remove_const, :STATS_DIRECTORIES) if defined?(STATS_DIRECTORIES)
 
 Rails.application.load_tasks if Rake::Task.tasks.empty?
 

@@ -1,5 +1,4 @@
-# TODO: we could remove it once we upgrade Font Awesome, although
-# we might need to add it again if we upgrade Sass
+# Silence Sass deprecation warnings coming from dependencies and from our own @import usage
 SassC::Engine.class_eval do
   alias_method :original_initialize, :initialize
 
