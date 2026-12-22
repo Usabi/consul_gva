@@ -1,11 +1,12 @@
-<div class="<%= singular_name %>-fields direct-upload nested-fields" data-document-id="<%= attachable.id %>">
+<div class="<%= singular_name %>-fields direct-upload nested-fields" data-document-id="<%= attachable.id %>"
+     tabindex="-1">
   <%= f.hidden_field :id %>
   <%= f.hidden_field :user_id, value: current_user.id %>
   <%= f.hidden_field :cached_attachment %>
   <%= f.hidden_field :position, class: "document-position-field" %>
 
-  <% if controller_name == 'processes' %>
-    <%= f.hidden_field :consult_document, value: @consult_document %>
+  <% if process_document? %>
+    <%= f.hidden_field :consult_document, value: consult_document.to_s == "true" %>
   <% end %>
 
   <div class="row">
@@ -17,15 +18,17 @@
     </div>
   </div>
 
-  <% if attachable.attachment.attached? && attachable.attachment.image? %>
+  <% if valid_image? %>
     <%= render_image(attachable, :thumb, false) %>
   <% end %>
 
   <div class="small-12 column attachment-actions">
     <p class="file-name small-9 column"><%= file_name %></p>
 
-    <div class="small-9 column action-add attachment-errors <%= singular_name %>-attachment">
-      <%= file_field %>
+    <div class="small-9 column action-add <%= singular_name %>-attachment">
+      <div>
+        <%= file_field %>
+      </div>
     </div>
 
     <div class="small-3 column action-remove text-right">
@@ -34,9 +37,7 @@
   </div>
 
   <div class="small-12 column">
-    <div class="progress-bar-placeholder">
-      <div class="loading-bar"></div>
-    </div>
+    <%= progress_bar %>
   </div>
 
   <hr>
