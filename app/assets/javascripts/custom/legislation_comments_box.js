@@ -38,7 +38,7 @@
     scheduleFit();
   });
 
-  $(document).on("ajaxComplete", scheduleFit);
+  $(document).on("ajaxComplete ajax:complete", scheduleFit);
   $(document).on("toggle click change", ".draft-allegation", scheduleFit);
   $(window).on("resize", scheduleFit);
 }).call(this);
