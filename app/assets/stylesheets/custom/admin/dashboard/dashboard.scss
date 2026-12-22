@@ -18,6 +18,14 @@
 
   .dashboard-tabs {
     margin-top: 2rem;
+
+    .overview-tab-icon {
+      @include has-fa-icon(gauge-high, solid);
+    }
+
+    .guides-tab-icon {
+      @include has-fa-icon(book, solid);
+    }
   }
 
   .phase-tag {
@@ -77,7 +85,7 @@
     }
 
     &.calendar-icon {
-      @include section-icon(calendar-alt);
+      @include section-icon(calendar-days);
     }
 
     &.proposals-icon {
@@ -85,11 +93,11 @@
     }
 
     &.debates-icon {
-      @include section-icon(comment-alt);
+      @include section-icon(message);
     }
 
     &.polls-icon {
-      @include section-icon(check-circle);
+      @include section-icon(circle-check);
     }
 
     &.budgets-icon {
@@ -97,11 +105,11 @@
     }
 
     &.legislation-icon {
-      @include section-icon(file-alt);
+      @include section-icon(file-lines);
     }
 
     &.tachometer-icon {
-      @include section-icon(tachometer-alt);
+      @include section-icon(gauge-high);
     }
 
   }
@@ -271,7 +279,7 @@
       }
 
       &.legislation-icon {
-        @include guide-icon(tasks);
+        @include guide-icon(list-check);
       }
     }
   }
@@ -306,7 +314,7 @@
     }
 
     &.polls-icon {
-      @include date-icon(check-circle);
+      @include date-icon(circle-check);
     }
 
     &.budgets-icon {
@@ -322,7 +330,7 @@
     }
 
     &.legislation-icon {
-      @include date-icon(file-alt);
+      @include date-icon(file-lines);
     }
   }
 
