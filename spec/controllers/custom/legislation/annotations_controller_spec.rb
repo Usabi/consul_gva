@@ -76,8 +76,8 @@ describe Legislation::AnnotationsController do
                                   ranges: [{ start: "/p[1]", startOffset: 0, end: "/p[1]", endOffset: 3 }] }
       }, format: :json
 
-      expect(response).to have_http_status(:unprocessable_entity)
-      expect(response.parsed_body.first).to match(/MB/)
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(response.parsed_body.first).to include("MB")
     end
   end
 
@@ -122,7 +122,7 @@ describe Legislation::AnnotationsController do
       exe = Rack::Test::UploadedFile.new(file.path, "application/x-msdownload")
 
       expect { post_annotation(attachment: exe) }.not_to change { Legislation::Annotation.count }
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
     end
 
     it "redirects back to the draft version when the form is submitted without ajax" do

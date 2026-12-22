@@ -14,7 +14,7 @@ class Legislation::AnnotationsController
     )
 
     errors = attachment_errors(annotation_params[:attachment])
-    render(json: errors, status: :unprocessable_entity) && return if errors.any?
+    render(json: errors, status: :unprocessable_content) && return if errors.any?
 
     @annotation = existing_annotation
     if @annotation.present?
@@ -23,7 +23,7 @@ class Legislation::AnnotationsController
       create_annotation
     end
   rescue ActiveRecord::RecordInvalid => e
-    render json: e.record.errors.full_messages, status: :unprocessable_entity
+    render json: e.record.errors.full_messages, status: :unprocessable_content
   end
 
   def new_comment
@@ -49,7 +49,7 @@ class Legislation::AnnotationsController
       if comment.save
         render_annotation
       else
-        render json: comment.errors.full_messages, status: :unprocessable_entity
+        render json: comment.errors.full_messages, status: :unprocessable_content
       end
     end
 
@@ -70,7 +70,7 @@ class Legislation::AnnotationsController
       if @annotation.save
         render_annotation
       else
-        render json: @annotation.errors.full_messages, status: :unprocessable_entity
+        render json: @annotation.errors.full_messages, status: :unprocessable_content
       end
     end
 

@@ -53,7 +53,7 @@ RSpec.describe CitizenOpinionsController do
       end
 
       it "returns unprocessable entity status" do
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
       end
 
       it "does not send any emails" do

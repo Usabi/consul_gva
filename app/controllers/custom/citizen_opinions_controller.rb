@@ -14,7 +14,7 @@ class CitizenOpinionsController < ApplicationController
       flash[:notice] = t("citizen_opinions.success.title")
       redirect_to new_citizen_opinion_path
     else
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 
