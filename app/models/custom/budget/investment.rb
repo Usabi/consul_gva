@@ -72,10 +72,8 @@ class Budget
     end
 
     def register_selection_vote_and_unvote(user, vote)
-      if vote === "no"
-        vote_by(voter: user, vote: vote)
-      else
-        vote_by(voter: user, vote: vote) if selectable_by?(user)
+      user.with_lock do
+        vote_by(voter: user, vote: vote) if vote == "no" || selectable_by?(user)
       end
     end
 

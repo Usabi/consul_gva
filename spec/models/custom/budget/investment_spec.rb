@@ -17,4 +17,16 @@ describe Budget::Investment do
       expect(Vote.where(voter: user, votable: investments).count).to eq 1
     end
   end
+
+  describe "#register_selection_vote_and_unvote" do
+    it "does not create two votes when calling the method twice at the same time", :race_condition do
+      investment = create(:budget_investment, heading: heading)
+
+      2.times.map do
+        Thread.new { investment.register_selection_vote_and_unvote(User.find(user.id), "no") }
+      end.each(&:join)
+
+      expect(Vote.where(voter: user, votable: investment).count).to eq 1
+    end
+  end
 end
