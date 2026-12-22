@@ -21,7 +21,7 @@
       });
 
       $("#nested-documents-consult-document").on("cocoon:after-remove", function() {
-        App.Documentable.lockUploadsConsulDocument();
+        App.Documentable.unlockUploadsConsulDocument();
       });
       $("#nested-documents-consult-document").on("cocoon:after-insert", function(e, nested_document) {
         var input;
@@ -61,7 +61,7 @@
       $("#new_document_link").removeClass("hide");
     },
     unlockUploadsConsulDocument: function() {
-      $("#max-documents-notice-consult-document").removeClass("hide");
+      $("#max-documents-notice-consult-document").addClass("hide");
       $("#new_document_link-consult-document").removeClass("hide");
     },
     showNotice: function() {
