@@ -8,7 +8,7 @@ describe Layout::AdminLoginItemsComponent do
     render_inline Layout::AdminLoginItemsComponent.new(user)
 
     expect(page).to be_rendered
-    expect(page).to have_link "Menu"
+    expect(page).to have_css "summary", exact_text: "Menu"
   end
 
   it "shows the valuation link and admin budget to budget manager" do
@@ -16,7 +16,7 @@ describe Layout::AdminLoginItemsComponent do
 
     render_inline Layout::AdminLoginItemsComponent.new(user)
 
-    expect(page).to have_link "Menu"
+    expect(page).to have_css "summary", exact_text: "Menu"
 
     page.find("ul") do |menu|
       expect(menu).to have_link "Valuation"
@@ -30,7 +30,7 @@ describe Layout::AdminLoginItemsComponent do
 
     render_inline Layout::AdminLoginItemsComponent.new(user)
 
-    expect(page).to have_link "Menu"
+    expect(page).to have_css "summary", exact_text: "Menu"
 
     page.find("ul") do |menu|
       expect(menu).to have_link "Collaborative legislation"
@@ -45,7 +45,7 @@ describe Layout::AdminLoginItemsComponent do
 
     render_inline Layout::AdminLoginItemsComponent.new(user)
 
-    expect(page).to have_link "Menu"
+    expect(page).to have_css "summary", exact_text: "Menu"
 
     page.find("ul") do |menu|
       expect(menu).to have_link "Valuation"
@@ -61,7 +61,7 @@ describe Layout::AdminLoginItemsComponent do
 
     render_inline Layout::AdminLoginItemsComponent.new(user)
 
-    expect(page).to have_link "Menu"
+    expect(page).to have_css "summary", exact_text: "Menu"
 
     page.find("ul") do |menu|
       expect(menu).to have_link "Administration"
