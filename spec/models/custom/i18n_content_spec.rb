@@ -18,7 +18,7 @@ describe I18nContent do
     it "only includes footer texts in the footer tab" do
       keys = I18nContent.translations_for("footer")
 
-      expect(keys).to all(match(/footer/))
+      expect(keys).to all(include("footer"))
     end
 
     it "keeps the other tabs working" do
