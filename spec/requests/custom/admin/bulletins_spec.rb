@@ -50,4 +50,12 @@ describe "Admin bulletins" do
       expect(links).to all start_with("http://")
     end
   end
+
+  it "shows the draft publication date once per process" do
+    post deliver_admin_bulletin_path(create(:bulletin, template: "legislation_process_past"))
+
+    label = I18n.t("legislation.processes.shared.draft_publication_date")
+
+    expect(Newsletter.last.body.scan(label).size).to eq 1
+  end
 end

@@ -35,14 +35,6 @@
                 <p style="font-size: 12px;"><%= format_date(process.draft_publication_date) %></p>
               </td>
             <% end %>
-            <% if process.draft_publication.enabled? %>
-              <td style="padding: 8px;">
-                <strong>
-                  <h4 style="font-size: 14px; font-weight: 700; color: #61686E;"><%= t("legislation.processes.shared.draft_publication_date") %></h4>
-                </strong>
-                <p style="font-size: 12px;"><%= format_date(process.draft_publication_date) %></p>
-              </td>
-            <% end %>
             <% if process.proposals_phase.enabled? %>
               <td style="padding: 8px;">
                 <strong>
