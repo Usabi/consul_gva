@@ -60,6 +60,9 @@
         }
       });
 
+      App.Sortable.updateAllDocumentPositions();
+    },
+    updateAllDocumentPositions: function() {
       updateDocumentPositions(document.getElementById("nested-documents"));
       updateDocumentPositions(document.getElementById("nested-documents-consult-document"));
     }

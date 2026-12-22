@@ -2,7 +2,7 @@
   "use strict";
   App.Documentable = {
     initialize: function() {
-      $("#nested-documents [type=file]").each(function() {
+      $("#nested-documents [type=file], #nested-documents-consult-document [type=file]").each(function() {
         App.Documentable.initializeDirectUploadInput(this);
       });
       $("#nested-documents").on("cocoon:after-remove", function() {
@@ -25,7 +25,7 @@
       });
       $("#nested-documents-consult-document").on("cocoon:after-insert", function(e, nested_document) {
         var input;
-        input = $(nested_document).find(".js-document-attachment");
+        input = $(nested_document).find("[type=file]");
         input.lockUploadConsulDocument = $(nested_document).closest("#nested-documents-consult-document").find(".document:visible").length >= $("#nested-documents-consult-document").data("max-documents-allowed");
         App.Documentable.initializeDirectUploadInput(input);
         if (input.lockUploadConsulDocument) {
@@ -39,6 +39,7 @@
         input: input,
         attachmentContainer: ".document-attachment",
         onSuccess: function() {
+          App.Sortable.updateAllDocumentPositions();
           if (input.lockUpload) {
             App.Documentable.showNotice();
           }
