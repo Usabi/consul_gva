@@ -66,6 +66,11 @@ class Budget
       total_votes >= heading.min_supports
     end
 
+    # The votes limit has to be checked inside the lock, or simultaneous requests can exceed it
+    def register_selection(user)
+      user.with_lock { vote_by(voter: user, vote: "yes") if selectable_by?(user) }
+    end
+
     def register_selection_vote_and_unvote(user, vote)
       if vote === "no"
         vote_by(voter: user, vote: vote)
