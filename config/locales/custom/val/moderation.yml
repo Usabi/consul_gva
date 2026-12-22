@@ -104,3 +104,6 @@ val:
         search_placeholder: email o nom d'usuari
         title: Bloquejar usuaris
       notice_hide: Usuari bloquejat. S'han ocultat tots els seus debats i comentaris.
+  sdg_management:
+    menu:
+      legislation_proposals: Propostes legislatives
