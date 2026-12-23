@@ -16,4 +16,16 @@ describe Legislation::Process do
       expect(process.searchable_values.values).not_to include("B")
     end
   end
+
+  describe ".search_by_title_or_id" do
+    let!(:process) { create(:legislation_process, title: "Water plan", user: nil) }
+
+    it "finds processes without an author by title" do
+      expect(Legislation::Process.search_by_title_or_id("Water")).to eq([process])
+    end
+
+    it "finds processes without an author by id" do
+      expect(Legislation::Process.search_by_title_or_id(process.id.to_s)).to eq([process])
+    end
+  end
 end

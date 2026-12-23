@@ -45,7 +45,7 @@ class Legislation::Process
 
   def self.search_by_title_or_id(search)
     with_joins = with_translations(Globalize.fallbacks(I18n.locale))
-                 .joins(:user)
+                 .left_joins(:user)
                  .left_joins(:council)
                  .joins("LEFT JOIN legislation_council_translations ON
                    legislation_council_translations.legislation_council_id = legislation_councils.id")
