@@ -1,7 +1,7 @@
 # docker-build — Compilación para RHEL 9
 
 Entorno Docker para compilar las gemas nativas y precompilar los assets JS/CSS
-en un contenedor RHEL 9 (UBI), equivalente al servidor de producción de la GVA.
+en un contenedor AlmaLinux 9 (compatible con RHEL 9), equivalente al servidor de producción de la GVA.
 
 ## Por qué existe esto
 
@@ -64,6 +64,20 @@ El contenedor monta el directorio padre (`consul_gva_svn/`) como `/app` y ejecut
    manual: `bin/actualiza_svn.sh` (añade ficheros nuevos/binarios `.so` y elimina
    los borrados) seguido de `svn commit`
 
+## Restos solo-SVN
+
+El `rsync` del contenedor **no usa `--delete`**: los ficheros que ya no existen en
+git siguen en el working copy SVN y se desplegarían. Tras compilar, lista los restos con:
+
+```bash
+cd ../consul_gva_svn
+git -C ../consul_gva ls-files | sort > /tmp/git_all.txt
+for d in app config lib db; do find $d -type f; done | sort | comm -13 /tmp/git_all.txt - | grep -vE '\.(php|PHP)$'
+```
+
+Conserva `config/deploy/production_gva.rb`, `lib/capistrano/tasks/gva_subversion_copy.cap`,
+`bin/actualiza_svn.sh`, los `.php`, `spec/` y `docs/`. El resto, revisar y `svn remove`.
+
 ## Versiones
 
 | Componente | Versión |
@@ -72,12 +86,13 @@ El contenedor monta el directorio padre (`consul_gva_svn/`) como `/app` y ejecut
 | Node       | 20.x    |
 | SO base    | AlmaLinux 9 (compatible RHEL 9) |
 
-## Variables de entorno requeridas
+## Variables de entorno
 
-| Variable   | Descripción                        |
-|------------|------------------------------------|
-| `SVN_USER` | Usuario de Subversion de la GVA    |
-| `SVN_PASS` | Contraseña de Subversion de la GVA |
+| Variable   | Descripción                                                   |
+|------------|---------------------------------------------------------------|
+| `SVN_PATH` | Ruta del working copy SVN (opcional, por defecto `../../consul_gva_svn`) |
+
+La compilación no necesita credenciales de Subversion: el commit se hace aparte, en el host.
 
 ## Notas
 

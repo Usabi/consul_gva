@@ -1,7 +1,6 @@
 FROM almalinux:9
 
 # Dependencias de compilacion de gemas nativas + SVN
-# readline-devel no disponible en UBI9 sin registro; no necesario para bundle/assets
 RUN dnf -y install dnf-plugins-core epel-release && \
     dnf config-manager --set-enabled crb && \
     dnf -y update && dnf -y install \

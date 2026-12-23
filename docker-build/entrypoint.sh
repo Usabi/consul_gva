@@ -45,9 +45,6 @@ rsync -a \
   --exclude='lib/tasks/custom/docker_build.rake' \
   /source/ /app/
 
-echo ">> Eliminando .ruby-version residual (no gestionamos versión Ruby por archivo)..."
-rm -f /app/.ruby-version
-
 echo ">> Compilando gemas nativas (vendor/bundle)..."
 rm -f .bundle/config
 rm -rf vendor/bundle
@@ -88,4 +85,4 @@ unlink /app/node_modules 2>/dev/null || true
 [ -d /tmp/node_modules_svn_backup ] && mv /tmp/node_modules_svn_backup /app/node_modules
 rm -rf log/ tmp/
 
-echo ">> Hecho. Sube vendor/bundle y public/assets a SVN manualmente."
+echo ">> Hecho. Revisa restos solo-SVN, ejecuta bin/actualiza_svn.sh y haz svn commit manualmente."
