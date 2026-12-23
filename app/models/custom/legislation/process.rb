@@ -34,9 +34,9 @@ class Legislation::Process
   }
 
   def searchable_values
-    {
-      user.username => "B"
-    }.merge!(searchable_globalized_values)
+    return searchable_globalized_values unless user
+
+    { user.username => "B" }.merge!(searchable_globalized_values)
   end
 
   def self.sort_by_title
