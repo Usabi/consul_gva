@@ -884,7 +884,7 @@ describe "Budget Investments" do
           click_button "Attach suggested image 1 of 1"
         end
 
-        expect(page).to have_css ".image-fields.direct-upload img"
+        expect(page).to have_field "Title", with: "clippy.jpg"
         within(".image-fields.direct-upload") do
           title_field = find("input[name$='[title]']", match: :first)
           fill_in title_field[:id], with: "Image by Test Photographer.jpg"
