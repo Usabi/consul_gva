@@ -1,0 +1,206 @@
+- title: Release 2025.10
+  date: "(October 2025)"
+  based_on: Consul Democracy 2.3.1 (issue/8435-ruby-3.3.8)
+  groups:
+  - title: Features
+    changes:
+    - Add attached_documents tab in users public activity
+    - Add legislation_process tab in users public activity
+  - title: Consul Democracy 2.3.1 updates
+    changes:
+    - 'Accessibility improvements: labels, ARIA attributes, button contrasts'
+    - Fix result publication validation for processes
+    - Update translations from Crowdin
+- title: Release 2025.09
+  date: "(September 2025)"
+  based_on: Consul Democracy 2.3.0 (issue/7801-update-2.3.0-custom)
+  groups:
+  - title: User management and roles
+    changes:
+    - Create supporter role system with abilities and permissions
+    - Create new menu and views for supporter users
+    - Add supporter factory and tests
+    - Show login items specific to supporter users
+  - title: Newsletters and communications
+    changes:
+    - Add daily/weekly management newsletters to admin users
+    - Implement citizens newsletter system
+    - Add citizenship mailbox to backend
+    - Add citizen opinion form to frontend with email templates
+  - title: Duplicate proposals
+    changes:
+    - Admins can mark proposals as duplicates of other proposals
+    - Add tom-select gem for proposal search by title and ID
+    - Show original proposal only when author has retired it as duplicated
+    - Update mail template for duplicated proposals
+    - Update warning message for duplicated proposals
+    - Add consult document to proposal form
+  - title: Legislative processes (Elaboración normativa)
+    changes:
+    - Add legislation councils feature
+    - Add filter by council in backend and frontend
+    - Add council and legislator email columns to tables
+    - Update legislation processes texts in backend
+    - Sort processes by corresponding date depending on selected filter
+    - Add followable feature to legislation processes
+    - Update verification residence view
+    - Create default question with enhanced title
+    - Sort documents in frontend by position
+  - title: Configuration and infrastructure
+    changes:
+    - Enable Puma server
+    - Add parallel tests support
+    - Change minimum required age access setting
+    - Add new tool on gvLogin with tests
+    - Move custom routes to separate file and reorganize SDG resolve
+    - Change js_compressor to terser
+    - Update banner image (banner-destacado-left.png)
+    - Change Node version in nvm
+    - Comment rake tasks
+  - title: Bug fixes
+    changes:
+    - Fix routes indentation
+    - Fix redirection issues
+    - Remove forgotten debuggers
+    - Get back removed methods in concerns
+    - Join email and legislators_email columns
+    - Update results scope to work when current date equals or is greater than result_publication_date
+  - title: UI/UX improvements
+    changes:
+    - Change icons for better visibility
+    - Various stats page improvements
+- title: Release 2025.07
+  date: "(July 2025)"
+  based_on: Consul Democracy 2.2.2 (issue/7683-update-2.2.2-custom_changes)
+  groups:
+  - title: Custom features
+    changes:
+    - Restrict access to admin functions by IP
+    - Modify toggle for bulk actions in budget investments
+    - Remove color option from CKEditor
+    - Remove additional CKEditor options for simplified editing
+    - Customize help view
+    - Add more options to CKEditor in site customization pages
+    - Comment widget card migration task
+  - title: Admin improvements
+    changes:
+    - Use switches to toggle visibility to valuators
+    - Use switches to toggle investment selection
+    - Use switches to toggle proposal selection
+    - Make it possible to select investments/proposals without JavaScript
+    - Extract components for investment and proposal toggle selection
+    - Use abilities to allow toggling investment selection
+    - Move omniauth form partial to a component
+  - title: Bug fixes
+    changes:
+    - Fix legislator permissions error
+    - Fix social login button spacing when options are turned off
+    - Fix default dashboard actions factories
+  - title: Consul Democracy 2.2.2 updates
+    changes:
+    - Allow embedded video component in legislation proposals
+    - Use Ubuntu 24.04 in workflows
+    - Unify database configuration files
+    - Multiple dependency updates
+    - Code quality improvements with RuboCop rules
+- title: Release 2024.06
+  date: "(June 2024)"
+  based_on: Consul Democracy 2.1.1 (issue/6234-update-2.1.1-custom-changes)
+  groups:
+  - title: Budget system
+    changes:
+    - Multiple budget selection and status management improvements
+    - Create default milestones for budget projects
+    - 'Create new project states: assumed and planned for next year'
+    - Enable option to mark projects as winners
+    - Automatic budget phase transitions
+    - Add translation for milestone states
+    - Improve usability in participatory budgets
+    - Change admin budget investment layout
+    - Change budget header design
+    - Add dates in budget phases component
+    - Add projects filter in budget executions
+  - title: Legislation improvements
+    changes:
+    - Allow process authors to assign other legislators to work on the process
+    - Allow legislators to view draft versions
+    - Add search to admin legislation processes list
+    - Add legislator selector in legislation process
+    - Change "Collaborative Legislation" to "Legislative Development"
+    - Add site customization help texts feature
+    - Add help text tab within legislation processes
+  - title: Debates improvements
+    changes:
+    - Add geozone in debate creation form
+    - Add geozone selector in advanced search
+    - Add map view similar to proposals
+  - title: Proposals
+    changes:
+    - Enable button to download proposal summaries
+    - Allow registered users to participate in legislation proposals
+  - title: Configuration and testing
+    changes:
+    - Add activation status column to manage content visibility
+    - Modify CensusCaller implementation
+    - Fix email preview functionality
+    - Change locale order configuration
+    - Customize admin component for users with admin roles
+    - Customize social component
+    - Add Valencian language support in tests
+    - 'Rename #parent to #module_parent (Rails 6.1 compatibility)'
+    - Replace SCSS Lint with Stylelint
+    - Install timecop gem for time testing
+    - Extensive custom test implementations for various features
+  - title: Code organization
+    changes:
+    - Improve custom code loading and organization
+    - Move custom routes to separate file
+    - Allow customizing text to display poll dates
+  - title: Consul Democracy 2.1.1 updates
+    changes:
+    - Fix invalid HTML in comment votes
+    - Bug fixes and component improvements
+    - Multiple dependency updates
+- title: Release 2023.11
+  date: "(November 2023)"
+  based_on: Consul Democracy 2.0.1 (issue/6234-update-2.0.1)
+  groups:
+  - title: Verification and authentication
+    changes:
+    - Remove length validation of NIE (National Identity Number)
+    - Add minimum required age to translations
+    - Improve gvlogin log messages
+    - Enable/disable gvlogin link in production
+    - Add public schema when calling unaccent
+    - Add Ruby version specification
+  - title: Budget system
+    changes:
+    - Change admin budget investment layout
+    - Change budget header design
+    - Add dates in budget phases component
+    - Add projects filter in budget executions
+  - title: Legislation
+    changes:
+    - Add search to admin legislation processes list
+    - Add legislator selector in legislation process
+  - title: UI/UX improvements
+    changes:
+    - Changes in various texts and translations
+    - Fix slider image version
+    - Fix missing translations
+    - Fix wrong helper for background image
+  - title: Testing
+    changes:
+    - Custom test implementations for verification residence
+    - Custom system tests for SDG filters
+    - Custom tests for admin site customization
+    - Custom tests for advanced search
+    - Custom tests for budget management
+    - Custom tests for proposals and subscriptions
+  - title: Consul Democracy 2.0.1 updates
+    changes:
+    - Fix syntax in robots.txt
+    - Use custom translations in components
+    - Update selenium-webdriver
+- title: Earlier versions
+  note: For information about releases prior to 2023, please refer to the project's git commit history.

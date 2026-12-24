@@ -1,5 +1,5 @@
 class Admin::ChangelogsController < Admin::BaseController
   def show
-    # The changelog content will be displayed directly in the view
+    @releases = YAML.load_file(Rails.root.join("config", "changelog.yml"))
   end
 end
