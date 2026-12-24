@@ -50,7 +50,7 @@ describe Users::CaptchaComponent do
 
         render_inline described_class.new
 
-        expect(page).to have_no_css(".g-recaptcha")
+        expect(page).not_to have_css(".g-recaptcha")
       end
     end
 
@@ -69,7 +69,7 @@ describe Users::CaptchaComponent do
       it "does not render the PTT widget" do
         render_inline described_class.new
 
-        expect(page).to have_no_css("[data-captcha-id]")
+        expect(page).not_to have_css("[data-captcha-id]")
       end
     end
   end

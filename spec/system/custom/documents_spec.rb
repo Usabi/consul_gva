@@ -2,7 +2,9 @@ require "rails_helper"
 
 describe "Documents" do
   describe "Public warning" do
-    let(:val_warning) { ActionController::Base.helpers.strip_tags(I18n.t("documents.form.public_warning", locale: :val)) }
+    let(:val_warning) do
+      ActionController::Base.helpers.strip_tags(I18n.t("documents.form.public_warning", locale: :val))
+    end
 
     scenario "shows public indexing warning on citizen proposal form (val)" do
       login_as(create(:user))

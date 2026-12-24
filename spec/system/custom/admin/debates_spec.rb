@@ -10,7 +10,9 @@ describe "Admin debates", :admin do
       click_link "Download current selection"
 
       expect(page.response_headers["Content-Disposition"]).to match(/filename="debates.csv"/)
-      expect(page.body).to include "#{debate.id},Should Pluto be a planet?,#{debate.author.username},0,01/06/2026"
+      author = debate.author.username
+
+      expect(page.body).to include "#{debate.id},Should Pluto be a planet?,#{author},0,01/06/2026"
     end
 
     scenario "Downloading CSV file with applied filter" do

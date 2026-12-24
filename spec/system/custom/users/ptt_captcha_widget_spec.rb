@@ -39,7 +39,7 @@ describe "PTT captcha widget (JavaScript)" do
     fill_in "user_password", with: user.password
     click_button "Enter"
 
-    expect(page).to have_no_content("You have been signed in successfully")
+    expect(page).not_to have_content("You have been signed in successfully")
     expect(page).to have_current_path(new_user_session_path)
   end
 end

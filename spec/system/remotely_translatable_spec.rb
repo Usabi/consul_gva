@@ -68,7 +68,8 @@ describe "Remotely translatable" do
       let(:factory) { (factories - [:legislation_process]).sample }
 
       describe "should evaluate missing translations on resource comments" do
-        scenario "display when exists resource translations but the comment does not have a translation", :consul do
+        scenario "display when exists resource translations but the comment does not have a translation",
+                 :consul do
           add_translations(resource, :es)
           create(:comment, commentable: resource)
           visit path
@@ -107,7 +108,8 @@ describe "Remotely translatable" do
       end
 
       describe "should ignore missing translations on resource comments" do
-        scenario "is not present when a resource translation exists but its comment has not translations", :consul do
+        scenario "is not present when a resource translation exists but its comment has not translations",
+                 :consul do
           add_translations(resource, :es)
           create(:comment, commentable: resource)
 
