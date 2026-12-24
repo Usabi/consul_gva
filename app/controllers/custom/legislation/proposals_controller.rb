@@ -15,15 +15,18 @@ class Legislation::ProposalsController
 
   private
 
+    # rescue_from runs after the switch_locale around_action has already finished
     def edit_denied_message(proposal, exception)
-      if proposal.total_votes.positive?
-        t("legislation.proposals.edit_denied.supports")
-      elsif proposal.process.end_date < Date.current
-        t("legislation.proposals.edit_denied.process_closed")
-      elsif !proposal.process.proposals_phase.open?
-        t("legislation.proposals.edit_denied.closed")
-      else
-        exception.message
+      I18n.with_locale(current_locale) do
+        if proposal.total_votes.positive?
+          t("legislation.proposals.edit_denied.supports")
+        elsif proposal.process.end_date < Date.current
+          t("legislation.proposals.edit_denied.process_closed")
+        elsif !proposal.process.proposals_phase.open?
+          t("legislation.proposals.edit_denied.closed")
+        else
+          exception.message
+        end
       end
     end
 end
