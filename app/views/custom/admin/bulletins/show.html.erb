@@ -20,7 +20,7 @@
     <%= @bulletin.display_sent_at_dates %>
     <% if @bulletin.show_full_sent_at_dates_tooltip? %>
       <span data-tooltip title="<%= @bulletin.ordered_sent_at_dates.join(", ") %>">
-        ...
+        <%= "..." %>
       </span>
     <% end %>
   </div>

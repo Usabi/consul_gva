@@ -5,7 +5,7 @@
       <div class="progress small-12 round">
         <span class="meter" style="width: <%= progress_bar_percentage_investment(investment) %>%;"></span>
         <span class="percentage">
-          <%= supports_percentage_investment(investment) %>&nbsp;/&nbsp;<%= t("proposals.proposal.total_percent") %>
+          <%= supports_percentage_investment(investment) %><%= sanitize("&nbsp;/&nbsp;") %><%= t("proposals.proposal.total_percent") %>
         </span>
       </div>
       <span class="total-supports">
