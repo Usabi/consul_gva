@@ -62,15 +62,14 @@ Rails.application.configure do
 
   # Log to STDOUT if enabled
   if ENV["RAILS_LOG_TO_STDOUT"].present?
-    config.logger = ActiveSupport::Logger.new(STDOUT)
-      .tap  { |logger| logger.formatter = ::Logger::Formatter.new }
-      .then { |logger| ActiveSupport::TaggedLogging.new(logger) }
+    logger = ActiveSupport::Logger.new(STDOUT)
+    logger.formatter = ::Logger::Formatter.new
   else
     # Rotate logger
-    config.logger = ActiveSupport::Logger.new(config.default_log_file, "daily")
-      .tap  { |logger| logger.formatter = config.log_formatter }
-      .then { |logger| ActiveSupport::TaggedLogging.new(logger) }
+    logger = ActiveSupport::Logger.new(config.default_log_file, "daily")
+    logger.formatter = config.log_formatter
   end
+  config.logger = ActiveSupport::TaggedLogging.new(logger)
 
   # Prepend all log lines with the following tags.
   config.log_tags = [:request_id]
