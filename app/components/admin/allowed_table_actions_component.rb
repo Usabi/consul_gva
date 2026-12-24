@@ -1,6 +1,5 @@
 class Admin::AllowedTableActionsComponent < ApplicationComponent
   attr_reader :record, :options
-  delegate :can?, to: :helpers
   delegate :action, to: :table_actions_component
 
   def initialize(record, **options)

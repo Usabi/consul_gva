@@ -1,5 +1,4 @@
 require "rails_helper"
-require "sessions_helper"
 
 describe "Budget Investments" do
   let(:budget) { create(:budget, name: "Big Budget") }

@@ -1,6 +1,5 @@
 class Officing::MenuComponent < ApplicationComponent
   attr_reader :voter_user
-  delegate :current_user, to: :helpers
 
   def initialize(voter_user:)
     @voter_user = voter_user

@@ -75,9 +75,8 @@ class GvLoginApi
             end
           else
             if key.to_s == "infoAmpliada"
-              hash[key.to_s.underscore] = json_object[key][:parametro].reduce({}) do |parameter_hash, parameter|
-                parameter_hash[parameter[:nombreParametro].to_s.underscore] = parameter[:valorParametro]
-                parameter_hash
+              hash[key.to_s.underscore] = json_object[key][:parametro].to_h do |parameter|
+                [parameter[:nombreParametro].to_s.underscore, parameter[:valorParametro]]
               end
             end
           end

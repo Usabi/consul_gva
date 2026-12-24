@@ -1,5 +1,4 @@
 class Admin::Organizations::TableActionsComponent < ApplicationComponent
-  delegate :can?, to: :helpers
   attr_reader :organization
 
   def initialize(organization)

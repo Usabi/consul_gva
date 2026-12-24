@@ -72,13 +72,6 @@ end
 
 OmniAuth.config.test_mode = true
 
-def with_subdomain(subdomain, &block)
-  app_host = Capybara.app_host
-
-  begin
-    Capybara.app_host = "http://#{subdomain}.lvh.me"
-    block.call
-  ensure
-    Capybara.app_host = app_host
-  end
+def with_subdomain(subdomain, &)
+  Capybara.with(app_host: "http://#{subdomain}.lvh.me", &)
 end

@@ -6,17 +6,17 @@
         <%= l debate.created_at.to_date %>
 
         <% if debate.author.hidden? || debate.author.erased? %>
-          <span>&nbsp;&bull;&nbsp;</span>
+          <span><%= sanitize("&nbsp;&bull;&nbsp;") %></span>
           <span>
             <%= t("debates.show.author_deleted") %>
           </span>
         <% else %>
-          <span>&nbsp;&bull;&nbsp;</span>
+          <span><%= sanitize("&nbsp;&bull;&nbsp;") %></span>
           <span>
             <%= debate.author.name %>
           </span>
           <% if debate.author.display_official_position_badge? %>
-            <span>&nbsp;&bull;&nbsp;</span>
+            <span><%= sanitize("&nbsp;&bull;&nbsp;") %></span>
             <span>
               <%= debate.author.official_position %>
             </span>
@@ -24,7 +24,7 @@
         <% end %>
 
         <% if debate.author.verified_organization? %>
-          <span>&nbsp;&bull;&nbsp;</span>
+          <span><%= sanitize("&nbsp;&bull;&nbsp;") %></span>
           <span>
             <%= t("shared.collective") %>
           </span>

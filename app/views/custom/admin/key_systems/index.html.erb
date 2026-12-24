@@ -33,7 +33,7 @@
   <table>
     <thead>
       <tr>
-        <th>ID</th>
+        <th><%= t("admin.comments.index.id") %></th>
         <th><%= t("admin.key_systems.index.background_job_system.priority") %></th>
         <th><%= t("admin.key_systems.index.background_job_system.attempts") %></th>
         <th><%= t("admin.key_systems.index.background_job_system.handler") %></th>
@@ -92,7 +92,7 @@
 </pre>
 
 <div class="large reveal" id="delayed_job_log_modal" data-reveal>
-  <h2>delayed_job.log</h2>
+  <h2><%= "delayed_job.log" %></h2>
   <pre>
     <code>
       <% @delayed_job_logs.each do |log_line| %>

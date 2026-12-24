@@ -19,9 +19,9 @@
           <td>
             <strong><%= document.title %></strong><br>
             <span class="date"><%= l document.hidden_at.to_date %></span>
-            <span class="bullet">&nbsp;&bull;&nbsp;</span>
+            <span class="bullet"><%= sanitize("&nbsp;&bull;&nbsp;") %></span>
             <%= document.user&.username %>
-            <span class="bullet">&nbsp;&bull;&nbsp;</span>
+            <span class="bullet"><%= sanitize("&nbsp;&bull;&nbsp;") %></span>
             <%= document.humanized_content_type %>
             <%= number_to_human_size(document.attachment_file_size, precision: 2) %>
           </td>

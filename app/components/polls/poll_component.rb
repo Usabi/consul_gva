@@ -1,6 +1,5 @@
 class Polls::PollComponent < ApplicationComponent
   attr_reader :poll
-  delegate :link_to_poll, to: :helpers
 
   def initialize(poll)
     @poll = poll

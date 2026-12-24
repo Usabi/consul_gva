@@ -1,6 +1,5 @@
 class Admin::Budgets::LinksComponent < ApplicationComponent
   attr_reader :budget
-  delegate :can?, to: :helpers
 
   def initialize(budget)
     @budget = budget

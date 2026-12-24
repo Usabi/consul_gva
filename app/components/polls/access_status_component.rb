@@ -1,6 +1,5 @@
 class Polls::AccessStatusComponent < ApplicationComponent
   attr_reader :poll
-  delegate :cannot?, :current_user, to: :helpers
 
   def initialize(poll)
     @poll = poll

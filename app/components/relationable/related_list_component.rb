@@ -1,6 +1,5 @@
 class Relationable::RelatedListComponent < ApplicationComponent
   attr_reader :relationable
-  delegate :current_user, to: :helpers
 
   def initialize(relationable)
     @relationable = relationable

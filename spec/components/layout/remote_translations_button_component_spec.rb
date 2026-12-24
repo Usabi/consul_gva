@@ -5,8 +5,8 @@ describe Layout::RemoteTranslationsButtonComponent do
   let(:component) { Layout::RemoteTranslationsButtonComponent.new(translations) }
 
   before do
-    allow(RemoteTranslations::Microsoft::AvailableLocales).to receive(:remote_available_locales)
-                                                          .and_return(%w[de en es fr pt zh-Hans])
+    allow(RemoteTranslations::Caller).to receive(:available_locales)
+      .and_return(%w[de en es fr zh-CN pt-BR])
   end
 
   context "locale with English as a fallback" do
@@ -15,18 +15,20 @@ describe Layout::RemoteTranslationsButtonComponent do
       Globalize.set_fallbacks_to_all_available_locales
     end
 
-    it "displays the text in English" do
+    it "displays the text in English", :consul do
       I18n.with_locale(:de) { render_inline component }
 
       expect(page).to have_css ".remote-translations-button"
-      expect(page).to have_content "The content of this page is not available in your language"
+      expect(page).to have_content "The original content of this page is not available in your language. " \
+                                   "Would you like to translate it?"
     end
 
-    it "displays the text in English with a locale needing parsing" do
+    it "displays the text in English with a locale needing parsing", :consul do
       I18n.with_locale(:"zh-CN") { render_inline component }
 
       expect(page).to have_css ".remote-translations-button"
-      expect(page).to have_content "The content of this page is not available in your language"
+      expect(page).to have_content "The original content of this page is not available in your language. " \
+                                   "Would you like to translate it?"
     end
   end
 
@@ -36,18 +38,20 @@ describe Layout::RemoteTranslationsButtonComponent do
       Globalize.set_fallbacks_to_all_available_locales
     end
 
-    it "displays the text in Spanish" do
+    it "displays the text in Spanish", :consul do
       I18n.with_locale(:fr) { render_inline component }
 
       expect(page).to have_css ".remote-translations-button"
-      expect(page).to have_content "El contenido de esta página no está disponible en tu idioma"
+      expect(page).to have_content "El contenido de esta página no está disponible en tu idioma. " \
+                                   "¿Te gustaría traducirlo?"
     end
 
-    it "displays the text in Spanish with a locale needing parsing" do
+    it "displays the text in Spanish with a locale needing parsing", :consul do
       I18n.with_locale(:"pt-BR") { render_inline component }
 
       expect(page).to have_css ".remote-translations-button"
-      expect(page).to have_content "El contenido de esta página no está disponible en tu idioma"
+      expect(page).to have_content "El contenido de esta página no está disponible en tu idioma. " \
+                                   "¿Te gustaría traducirlo?"
     end
   end
 

@@ -6,6 +6,11 @@ load Rails.root.join("app", "components", "layout", "footer_component.rb")
 class Layout::FooterComponent
   delegate :layout_menu_link_to, to: :helpers
   delegate :image_path_for, to: :helpers
+  delegate :content_block, to: :helpers
+
+  def footer_legal_content_block
+    content_block("footer_legal")
+  end
 
   def footer_logo_path(name, default)
     if SiteCustomization::Image.image_for("#{name}.png")

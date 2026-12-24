@@ -50,6 +50,15 @@ describe Layout::FooterComponent do
       end
     end
 
+    it "renders the footer_legal content block" do
+      create(:site_customization_content_block, name: "footer_legal", locale: I18n.locale,
+                                                body: "<li>Legal block item</li>")
+
+      render_inline Layout::FooterComponent.new
+
+      expect(page).to have_css ".subfooter .privacy li", text: "Legal block item"
+    end
+
     it "opens external links with a safe rel attribute" do
       create(:footer_link, label: "External", url: "https://www.gva.es/b")
 

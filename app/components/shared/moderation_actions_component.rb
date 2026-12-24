@@ -1,6 +1,5 @@
 class Shared::ModerationActionsComponent < ApplicationComponent
   attr_reader :record
-  delegate :can?, to: :helpers
 
   def initialize(record)
     @record = record

@@ -274,6 +274,18 @@ describe "Proposals" do
   end
 
   describe "Proposal index order filters" do
+    scenario "Recommendations should display text when there are no results" do
+      proposal = create(:proposal, tag_list: "Distinct_to_sport")
+      user     = create(:user, followables: [proposal])
+
+      login_as(user)
+      visit proposals_path
+
+      click_link "recommendations"
+
+      expect(page).to have_content "There are not proposals related to your interests"
+    end
+
     scenario "Selected proposals are shown when using 'selected' order" do
       selected_proposal = create(:proposal, :selected, title: "Selected proposal")
       regular_proposal  = create(:proposal, title: "Regular proposal")

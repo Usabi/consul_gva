@@ -1,5 +1,4 @@
 class Budgets::SupportsInfoComponent < ApplicationComponent
-  delegate :current_user, to: :helpers
   attr_reader :budget
 
   def initialize(budget)

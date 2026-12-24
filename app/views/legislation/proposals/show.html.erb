@@ -27,6 +27,7 @@
           Flag.flagged?(current_user, @proposal),
           can?(:edit, @proposal),
           current_user&.id == @proposal.author_id,
+          feature?("gdpr.require_consent_for_embedded_videos"),
           current_user&.voted_as_when_voted_for(@proposal)] do %>
   <div class="proposal-show legislation-proposal-show">
     <div id="<%= dom_id(@proposal) %>" class="row">
@@ -52,22 +53,7 @@
           </div>
         <% end %>
 
-        <div class="proposal-info">
-          <%= render "/shared/author_info", resource: @proposal %>
-
-          <span class="bullet">&nbsp;&bull;&nbsp;</span>
-          <%= l @proposal.created_at.to_date %>
-          <span class="bullet">&nbsp;&bull;&nbsp;</span>
-          <%= render Shared::CommentsCountComponent.new(@proposal.comments_count, url: "#comments") %>
-
-          <% if current_user %>
-            <span class="bullet">&nbsp;&bull;&nbsp;</span>
-            <span class="js-flag-actions">
-              <%= render "shared/flag_actions", flaggable: @proposal %>
-            </span>
-          <% end %>
-
-        </div>
+        <%= render Shared::DetailedInfoComponent.new(@proposal) %>
 
         <%= render_image(@proposal.image, :large, true) if @proposal.image.present? %>
 
@@ -102,8 +88,8 @@
 
         <%= render Shared::GeozoneLinkComponent.new(@proposal, legislation_process_proposals_path(@process, search: geozone_name(@proposal))) %>
 
-        <div class="js-moderator-proposal-actions margin">
-          <%= render "legislation/proposals/actions", proposal: @proposal %>
+        <div class="margin">
+          <%= render Shared::ModerationActionsComponent.new(@proposal) %>
         </div>
       </div>
 
