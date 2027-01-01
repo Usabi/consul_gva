@@ -29,7 +29,7 @@ gem "dalli", "~> 3.2.13"
 gem "delayed_job_active_record", "~> 4.1.11"
 gem "devise", "~> 5.0.4"
 gem "devise-security", "~> 0.18.0"
-gem "exiftool_vendored", "~> 13.30.0"
+gem "exiftool_vendored", "~> 13.71.0"
 gem "file_validators", "~> 3.0.0"
 gem "font-awesome-sass", "~> 5.15.1" # Remember to update vendor/assets/images/fontawesome when updating this gem
 gem "globalize", "~> 7.1.3"
