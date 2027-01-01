@@ -191,7 +191,7 @@ GEM
     coffee-script-source (1.12.2)
     concurrent-ruby (1.3.8)
     connection_pool (2.5.5)
-    crass (1.0.7)
+    crass (1.0.10)
     csv (3.3.6)
     daemons (1.4.1)
     dalli (3.2.13)
@@ -222,7 +222,7 @@ GEM
       mail (~> 2.7)
     email_validator (2.2.4)
       activemodel
-    erb (5.1.3)
+    erb (6.1.0)
     erb_lint (0.9.0)
       activesupport
       better_html (>= 2.0.1)
@@ -281,9 +281,8 @@ GEM
     google-protobuf (4.36.2)
       bigdecimal
       rake (~> 13.3)
-    graphiql-rails (1.8.0)
+    graphiql-rails (1.10.5)
       railties
-      sprockets-rails
     graphql (2.6.12)
       base64
       fiber-storage
@@ -326,8 +325,8 @@ GEM
       ruby-vips (>= 2.0.17, < 3)
     invisible_captcha (2.3.0)
       rails (>= 5.2)
-    io-console (0.7.2)
-    irb (1.18.0)
+    io-console (0.9.6)
+    irb (1.19.0)
       pp (>= 0.6.0)
       prism (>= 1.3.0)
       rdoc (>= 4.0.0)
@@ -376,9 +375,9 @@ GEM
       rexml
     lint_roller (1.1.0)
     logger (1.6.0)
-    loofah (2.25.2)
+    loofah (2.25.3)
       crass (~> 1.0.2)
-      nokogiri (>= 1.12.0)
+      nokogiri (>= 1.19.5)
     mail (2.9.1)
       logger
       mini_mime (>= 0.1.1)
@@ -428,7 +427,7 @@ GEM
     net-ssh (7.3.3)
     nio4r (2.7.5)
     nkf (0.3.0)
-    nokogiri (1.19.4)
+    nokogiri (1.20.0)
       mini_portile2 (~> 2.8.2)
       racc (~> 1.4)
     nori (2.9.1)
@@ -557,7 +556,7 @@ GEM
     puma (7.2.1)
       nio4r (~> 2.0)
     racc (1.8.1)
-    rack (2.2.24)
+    rack (2.2.26)
     rack-accept (0.4.5)
       rack (>= 0.4)
     rack-oauth2 (2.2.1)
@@ -597,8 +596,8 @@ GEM
       activesupport (>= 5.0.0)
       minitest
       nokogiri (>= 1.6)
-    rails-html-sanitizer (1.7.1)
-      loofah (~> 2.25, >= 2.25.2)
+    rails-html-sanitizer (1.7.2)
+      loofah (~> 2.25, >= 2.25.3)
       nokogiri (>= 1.15.7, != 1.16.7, != 1.16.6, != 1.16.5, != 1.16.4, != 1.16.3, != 1.16.2, != 1.16.1, != 1.16.0.rc1, != 1.16.0)
     rails-i18n (7.0.10)
       i18n (>= 0.7, < 2)
@@ -615,12 +614,12 @@ GEM
       zeitwerk (~> 2.6)
     rainbow (3.1.1)
     rake (13.4.2)
-    rbs (4.2.0)
+    rbs (4.4.1)
       logger
       prism (>= 1.6.0)
       tsort
     rbtree3 (0.7.1)
-    rdoc (8.1.0)
+    rdoc (8.2.0)
       erb
       prism (>= 1.6.0)
       rbs (>= 4.0.0)
@@ -630,8 +629,8 @@ GEM
       mail
     redcarpet (3.6.1)
     regexp_parser (2.12.0)
-    reline (0.7.0)
-      io-console (~> 0.5)
+    reline (0.8.0)
+      io-console (~> 0.9)
     request_store (1.7.0)
       rack (>= 1.4)
     responders (3.1.1)
@@ -836,7 +835,7 @@ GEM
       activesupport
       faraday (~> 2.0)
       faraday-follow_redirects
-    webrick (1.9.1)
+    webrick (1.9.2)
     websocket (1.2.11)
     websocket-driver (0.8.2)
       base64
@@ -850,7 +849,7 @@ GEM
     wkhtmltopdf-binary (0.12.6.9)
     xpath (3.2.0)
       nokogiri (~> 1.8)
-    zeitwerk (2.7.2)
+    zeitwerk (2.8.4)
 
 PLATFORMS
   ruby
@@ -896,7 +895,7 @@ DEPENDENCIES
   font-awesome-sass (~> 5.15.1)
   globalize (~> 7.1.3)
   globalize-accessors (~> 0.3.0)
-  graphiql-rails (~> 1.8.0)
+  graphiql-rails (~> 1.10.5)
   graphql (~> 2.6.9)
   groupdate (~> 6.7.0)
   htmlbeautifier (~> 1.4.3)
